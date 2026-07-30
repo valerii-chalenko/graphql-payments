@@ -1,0 +1,78 @@
+scalar Instant
+scalar UUID
+
+type Client{
+    id: UUID!
+    name: String!
+    createdAt: Instant!
+    updatedAt: Instant!
+    accounts: [Account]
+}
+
+type Account{
+    id: UUID!
+    createdAt: Instant!
+    updatedAt: Instant!
+    client: Client!
+    balance: Float
+}
+
+type LoyaltyOffer{
+    id: UUID!
+    createdAt: Instant!
+    updatedAt: Instant!
+    description: String
+    cost: Float
+    expiresAt: String!
+    isHot: Boolean
+}
+
+type Transaction{
+    id: UUID!
+    createdAt: Instant!
+    updatedAt: Instant!
+    description: String!
+    amount: Float!
+    account: Account!
+    createdBy: Client!
+}
+
+type AccountResponse {
+    account: Account
+}
+
+type AccountsResponse{
+    accounts: [Account]
+}
+
+type ClientResponse {
+    client: Client
+}
+
+enum NumericFieldFilterOperator {
+    eq, gt, lt, gte, lte
+}
+
+input NumericFilterField {
+    operator: NumericFieldFilterOperator!
+    value: Float!
+}
+
+input AccountFilter {
+    balance: NumericFilterField
+}
+
+type Query{
+    account(id: UUID!): AccountResponse
+    accounts(filter: AccountFilter!): AccountsResponse
+    client(id: UUID!): ClientResponse
+}
+
+type Mutation {
+    createClient(name: String!): ClientResponse
+    updateClient(id: UUID!, name: String!): ClientResponse
+    deleteClient(id: UUID!): Boolean
+    createAccount(clientId: UUID!): AccountResponse
+    updateAccount(id: UUID!, balance: Float): AccountResponse
+    deleteAccount(id: UUID!): Boolean
+}
