@@ -1,0 +1,9 @@
+services:
+  graphql-postgres:
+    image: 'postgres:17'
+    environment:
+      POSTGRES_DB: graphql_payments
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_USER: postgres
+    ports:
+      - 5432:5432
